@@ -16,7 +16,14 @@ namespace LEARNING_KNOWLEDGE_MANAGEMENT_SYSTEM
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmUser());
+            
+            // Start with Login form
+            Application.Run(new frmLogin());
+            
+            // For testing with specific roles, uncomment one of these:
+            // Application.Run(new MDIMain(1, "Admin"));
+            // Application.Run(new MDIMain(2, "Lecturer"));
+            // Application.Run(new MDIMain(3, "Student"));
         }
     }
 }
