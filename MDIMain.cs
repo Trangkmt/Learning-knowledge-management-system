@@ -228,12 +228,25 @@ namespace LEARNING_KNOWLEDGE_MANAGEMENT_SYSTEM
             
             LogActivity(currentUserID, "OpenUserManagement", null);
         }
-
-        private void quảnLýTriThứcToolStripMenuItem_Click(object sender, EventArgs e)
+        private void quảnLýTriThứcToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-          
-        }
+            // Close existing FrmKnowledge if open
+            foreach (Form childForm in MdiChildren)
+            {
+                if (childForm is FrmKnowledge)
+                {
+                    childForm.Activate();
+                    return;
+                }
+            }
 
+            // Mở FrmKnowledge với thông tin user
+            FrmKnowledge frmKnowledge = new FrmKnowledge(currentUserID, currentUserRole);
+            frmKnowledge.MdiParent = this;
+            frmKnowledge.Show();
+
+            LogActivity(currentUserID, "OpenKnowledgeForm", null);
+        }
         private void đánhGiáVàBáoCáoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             // Close existing FrmReport if open
@@ -305,26 +318,6 @@ namespace LEARNING_KNOWLEDGE_MANAGEMENT_SYSTEM
             {
                 return "Unknown";
             }
-        }
-
-        private void quảnLýTriThứcToolStripMenuItem_Click_1(object sender, EventArgs e)
-        {
-            // Close existing FrmKnowledge if open
-            foreach (Form childForm in MdiChildren)
-            {
-                if (childForm is FrmKnowledge)
-                {
-                    childForm.Activate();
-                    return;
-                }
-            }
-
-            // Mở FrmKnowledge với thông tin user
-            FrmKnowledge frmKnowledge = new FrmKnowledge(currentUserID, currentUserRole);
-            frmKnowledge.MdiParent = this;
-            frmKnowledge.Show();
-
-            LogActivity(currentUserID, "OpenKnowledgeForm", null);
         }
     }
 }
